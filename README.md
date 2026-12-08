@@ -1,10 +1,31 @@
 # ECG/EEG Signal Quality Checker
 
-**Live demo:** _coming soon (link added after deployment)_
+## Project overview
+
+A Python application and command-line tool that identifies explainable recording-quality problems in ECG and EEG signals and exports the evidence behind each flag.
+
+**Status:** Phase 2 implemented; evaluation on real recordings is still pending. This is a signal-quality engineering project, not a clinically validated diagnostic tool.
+
+- **Stack:** Python, NumPy/SciPy, Streamlit, Plotly, MNE, WFDB, pytest.
+- **Engineering highlights:** one analysis engine shared by UI and CLI; explicit physical units; configurable thresholds; input validation; reproducible simulated fixtures; structured CSV/JSON/HTML reports.
+- **Verified baseline:** [128 tests passed in GitHub Actions](https://github.com/josephlongbui-stack/ecg-eeg-quality-checker/actions/runs/43329325322) on commit `0aa166a` (November 12, 2026).
+- **Fresh verification (December 7, 2026):** all 128 tests passed in a clean Python 3.12 environment. The local dashboard analyzed the simulated power-line scenario and displayed one finding. This does not establish real-recording accuracy.
+- **Code tour:** [`analyze.py`](src/signal_quality/analyze.py), [`detectors/`](src/signal_quality/detectors/), [`test_cli_html.py`](tests/test_cli_html.py), and [`test_app.py`](tests/test_app.py).
+- **Try locally:** use the simulated sample files in [`examples/`](examples/README.md). No patient data or external account is needed.
+
+### Preview
+
+![Local dashboard analyzing simulated power-line interference; no patient data.](docs/screenshots/ecg-demo.jpg)
+
+Local dashboard analyzing simulated power-line interference; no patient data.
+
+---
+
+**Demo access:** run the local Streamlit dashboard or command-line examples below. A public hosted demo is not available.
 
 An explainable tool that finds **recording-quality problems (artifacts)** in ECG (heart) and EEG (brain) recordings. Every flag reports the channel, the time interval, a category, a severity, the exact rule and measurement that triggered it, and a one-sentence explanation.
 
-> **Status: Phase 2 of 5, in progress.** Detection rules are implemented and tested on **simulated** signals only. **Not yet evaluated** on real recordings.
+> **Status: Phase 2 implemented; Phase 3 evaluation pending.** Detection rules are implemented and tested on **simulated** signals only. **Not yet evaluated** on real recordings.
 
 ## What it detects
 
@@ -35,7 +56,8 @@ The full rules, thresholds and rationale are in [DETECTORS.md](DETECTORS.md). Ch
 
 ## Install and run (Mac)
 ```bash
-cd ~/Projects/ecg-eeg-quality-checker
+git clone https://github.com/josephlongbui-stack/ecg-eeg-quality-checker.git
+cd ecg-eeg-quality-checker
 python3.12 -m venv .venv            # Python 3.12 or 3.13
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -80,7 +102,7 @@ flowchart LR
     B --> C[Recording<br/>volts, sfreq, channels]
     C --> D[windows]
     D --> E[measurements]
-    E --> F[5 rule-based detectors]
+    E --> F[Rule-based detectors]
     F --> G[merge + de-duplicate]
     G --> H[AnalysisResult]
     H --> I[Streamlit app]
